@@ -1,0 +1,123 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' blob:;connect-src wss://cctv.gim135587.workers.dev;base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#0f172a"><title>링크 CCTV</title><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#0f172a;color:#e2e8f0;font:15px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif;display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+h1{font-size:17px;flex:1;white-space:nowrap}
+#st{font-size:13px;color:#94a3b8}
+#st.on{color:#38bdf8;font-weight:700}
+button,.btn{font:inherit;font-weight:700;color:#38bdf8;background:#1e293b;border:1px solid #334155;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible,.btn:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+#stage{flex:1;min-height:0;position:relative;margin:0 12px;background:#020617;border:1px solid #334155;border-radius:16px;overflow:hidden;touch-action:pan-y}
+#stage canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain}
+nav{display:grid;grid-template-columns:72px 1fr 72px;gap:8px;padding:12px;align-items:center;text-align:center}
+nav button{min-height:56px;padding:0}nav button:first-child,nav button:last-child{background:#38bdf8;color:#0f172a;border:0}
+nav button:disabled{background:#1e293b!important;color:#64748b!important;cursor:default}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#num{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.cap{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:#0f172acc;border-radius:8px;padding:2px 8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time{position:absolute;right:8px;top:8px;background:#0f172acc;border-radius:8px;padding:2px 8px;font-size:12px;font-variant-numeric:tabular-nums}
+.lost{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;color:#94a3b8;background:#020617b3}
+#stage.live .lost,.cap:empty,.time:empty{display:none}
+#msg{flex:1;display:grid;grid-template-columns:minmax(0,420px);justify-content:center;place-items:center;padding:16px}
+#msg div{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:28px;max-width:420px;width:100%}
+#msg h2{font-size:21px;margin-bottom:6px}
+#pf{display:flex;gap:8px;margin-top:14px}#pw{font:inherit;font-size:17px;flex:1;min-width:0;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:#e2e8f0}#po{background:#38bdf8;color:#0f172a;border:0}
+#msg p:empty{display:none}#msg p{color:#94a3b8;word-break:keep-all}
+footer{padding:0 12px 12px}footer .btn{width:100%}
+@media(max-height:480px){footer{display:none}}
+[hidden]{display:none!important}
+#dl{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:22px 20px;width:100%;max-width:520px;margin:0 auto}
+#dl h2{font-size:30px;text-align:center}#dl svg{flex:1;min-height:0;width:100%}#dl p{text-align:center;text-wrap:balance;word-break:keep-all}
+#dl div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#dl .btn,#dl button{min-height:56px;font-size:17px}#dl .btn{background:#38bdf8;color:#0f172a;border:0}
+#dl ol{flex:1;min-height:0;overflow:auto;background:#1e293b;border-radius:16px;padding:14px 16px 14px 36px;font-size:15px;line-height:1.5;word-break:keep-all}#dl li{margin:5px 0}
+</style></head><body>
+<section id="dl" hidden><h2>링크 CCTV</h2><svg id="art" viewBox="0 0 240 172" aria-hidden="true"><path d="M120 6v50" stroke="#334155" stroke-width="16"/><path d="M84 8h72" stroke="#334155" stroke-width="12" stroke-linecap="round"/><rect x="38" y="46" width="164" height="112" rx="42" fill="#cbd5e1"/><rect x="38" y="46" width="164" height="30" rx="15" fill="#f1f5f9"/><circle cx="120" cy="110" r="42" fill="#1e293b"/><circle cx="120" cy="110" r="31" fill="#0f172a"/><circle cx="120" cy="110" r="20" fill="#1e3a5f"/><path d="M103 99a21 21 0 0 1 13-9" stroke="#7dd3fc" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="182" cy="94" r="7" fill="#f87171"/></svg><ol id="guide" hidden><li><b>"앱 다운로드"</b>를 눌러 linkcctv.apk를 받아요. 크롬이 "유해할 수 있는 파일"이라고 물으면 <b>다운로드</b>를 눌러요.</li><li>알림창이나 <b>내 파일 → 다운로드</b>에서 linkcctv.apk를 눌러요.</li><li>"출처를 알 수 없는 앱" 안내가 뜨면 <b>설정</b>을 누르고 <b>이 출처 허용</b>을 켠 뒤 뒤로 가요.</li><li><b>설치</b>를 눌러요.</li><li>Play 프로텍트가 <b>"앱을 검사할까요?"</b>라고 물으며 <b>검사하기</b> 버튼이 뜰 수 있어요. 눌러서 검사해도 되고, 검사가 끝나면 설치를 이어서 하면 돼요. 경고가 뜨면 <b>세부정보 → 무시하고 설치</b>를 눌러요. 개인이 만든 앱이라 뜨는 안내예요.</li><li>설치가 끝나면 <b>열기</b>. 홈 화면에 링크 CCTV 아이콘이 생겨요.</li><li>새 버전도 같은 방법으로 설치하면 기존 앱 위에 업데이트돼요. "앱이 설치되지 않았습니다"가 뜨면 기존 앱을 지우고 다시 설치해 보세요.</li></ol><p><b>링크 CCTV 앱</b>으로 설치하면 폰을 CCTV로 쓸 수 있어요.</p><div><a class="btn" id="apk" href="/linkcctv.apk" download="linkcctv.apk">앱 다운로드</a><button id="gb" aria-expanded="false" aria-controls="guide">설치 가이드</button></div></section>
+<header><h1>링크 CCTV</h1><span id="st" role="status"></span><button id="fs">전체 화면</button></header>
+<main id="msg"><div><h2 id="mt">연결하는 중</h2><p id="mp">잠시만 기다려 주세요.</p><form id="pf" hidden><input id="pw" type="password" placeholder="비밀번호" aria-label="비밀번호" autocomplete="current-password" maxlength="20"><button id="po">보기</button></form></div></main>
+<section id="stage" hidden><canvas id="cv"></canvas><span class="lost" id="lost"></span><span class="time" id="time"></span><span class="cap" id="cap"></span></section>
+<nav id="nav" hidden><button id="prev" aria-label="이전 카메라"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><span id="num" aria-live="polite"></span><button id="next" aria-label="다음 카메라"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></nav>
+<footer id="ft" hidden><a class="btn" id="join">이 기기도 카메라로 연결 (앱)</a></footer>
+<script>
+const $=i=>document.getElementById(i),API=/\.workers\.dev$|^localhost$/.test(location.hostname)?location.host:'cctv.gim135587.workers.dev',LS={get(k){try{return localStorage.getItem(k)}catch{}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}},enc=new TextEncoder,dec=new TextDecoder;
+let room,sec,name='',key,auth,ws,ids=[],cur=null,want=null,ts=0,at=0,alt=0,busy=false,q=null,fresh=false,tries=0,lastMsg=0,stop=false,got=0,near=0,nid=0;const no={};
+const inApp=navigator.userAgent.includes('LinkCCTV');
+function msg(t,p){$('mt').textContent=t;$('mp').textContent=p;$('msg').hidden=false;$('stage').hidden=$('nav').hidden=true;$('pf').hidden=true}
+function home(){$('dl').hidden=false;document.querySelector('header').hidden=$('msg').hidden=true;if(API==location.host)$('apk').href='https://raw.githubusercontent.com/guin818/cctv.ggm.kr/main/linkcctv.apk'}
+$('gb').onclick=()=>{const g=$('guide'),o=g.hidden;g.hidden=!o;$('art').style.display=o?'none':'';$('gb').setAttribute('aria-expanded',o);$('gb').textContent=o?'가이드 닫기':'설치 가이드'};
+function ask(t){msg(name,t);$('pf').hidden=false;$('pw').value='';$('pw').focus()}
+$('pf').onsubmit=async e=>{e.preventDefault();const p=$('pw').value.trim();if(!p)return;msg('연결하는 중','');
+ const k=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveBits']),d=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('linkcctv:'+name),iterations:6e4},k,128));
+ sec=btoa(String.fromCharCode(...d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');LS.set('pw:'+name,sec);start()};
+async function init(){
+ let p;try{p=decodeURIComponent(location.pathname).normalize('NFC').toLowerCase().split('/').filter(Boolean)}catch{p=['','']}
+ const h=location.hash.slice(1),m=h.match(/^([a-z0-9]{12})([\w-]{22})$/);
+ if(p[0]=='c'&&p.length==2){room=p[1];sec=h}
+ else if(!p.length&&m){room=m[1];sec=m[2]}
+ else if(!p.length)return h?msg('링크가 잘렸어요','끝까지 전부 복사된 링크로 다시 열어 주세요.'):home();
+ else if(p.length==1&&/^[가-힣a-z0-9-]{2,20}$/.test(p[0])){name=p[0];
+  let v=0n;for(const x of new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('linkcctv-name:'+name))))v=v<<8n|BigInt(x);
+  room='';for(let i=0;i<12;i++){room+=(v%36n).toString(36);v/=36n}
+  sec=LS.get('pw:'+name)||'';if(!sec)return ask('')}
+ else return msg('404','없는 주소예요.');
+ start()}
+async function start(){
+ if(!/^[a-z0-9]{12}$/.test(room)||!/^[\w-]{22}$/.test(sec))return msg('링크가 잘렸어요','끝까지 전부 복사된 링크로 다시 열어 주세요.');stop=false;tries=0;
+ const h=s=>crypto.subtle.digest('SHA-256',enc.encode(s));
+ key=await crypto.subtle.importKey('raw',await h('linkcctv-key:'+sec),'AES-GCM',false,['decrypt']);
+ auth=[...new Uint8Array(await h('linkcctv-auth:'+sec))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ $('join').href='linkcctv://join/'+room+'/'+sec;connect()}
+function connect(){
+ ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+API+'/ws/'+room);ws.binaryType='arraybuffer';const me=ws;lastMsg=Date.now();
+ got=0;ws.onopen=()=>{ws.send(JSON.stringify({t:'hello',role:'view',auth}));fresh=true};
+ ws.onmessage=e=>{lastMsg=Date.now();if(typeof e.data=='string'){if(e.data!='pong')ctl(JSON.parse(e.data))}else frame(new Uint8Array(e.data))};
+ ws.onclose=()=>{if(me!==ws||stop)return;$('st').className='';$('st').textContent='다시 연결하는 중';setTimeout(connect,Math.min(1e3*2**tries++,15e3))}}
+function ctl(m){
+ if(m.t=='err'){if(m.code=='slow'){return}stop=true;$('st').textContent='';$('ft').hidden=true;
+  if(name&&m.code=='auth'){LS.set('pw:'+name);ask(sec?'비밀번호가 달라요':'');return}
+  if(m.code=='wait')msg('잠시 잠겼어요','비밀번호를 여러 번 틀렸어요. 10분 뒤에 다시 열어 주세요.');
+  else if(m.code=='none')msg('아직 방송을 켠 적이 없어요','방송을 켠 뒤에 다시 열어 주세요.');
+  else if(m.code=='full')msg('보는 사람이 가득 찼어요','동시에 8명까지 볼 수 있어요. 잠시 뒤에 다시 열어 주세요.');
+  else msg('열 수 없는 링크예요','링크가 바뀌었거나 아직 방송을 시작한 적이 없어요. 새 링크를 받아 주세요.');return}
+ if(m.t=='state'){tries=0;layout(m);if(fresh){fresh=false;watch()}}}
+function layout(m){
+ const old=ids.indexOf(cur);ids=m.live?m.slots.sort((a,b)=>a-b):[];
+ if(!ids.length)cur=null;else if(ids.includes(want)){if(cur!==want)pick(ids.indexOf(want))}else if(!ids.includes(cur))pick(Math.min(Math.max(old,0),ids.length-1));
+ if(want==null)want=cur;
+ $('ft').hidden=inApp||!(m.join&&m.live);
+ if(!m.live)msg('방송이 꺼져 있어요','방송이 켜지면 이 화면에 자동으로 나와요.');
+ else if(!ids.length)msg('연결된 카메라가 없어요','카메라가 연결되면 이 화면에 자동으로 나와요.');
+ else{$('msg').hidden=true;$('stage').hidden=$('nav').hidden=false}
+ $('st').className=ids.length?'on':'';$('st').textContent=ids.length?'● 카메라 '+ids.length+'대':'';bar()}
+function bar(){const i=ids.indexOf(cur);$('num').textContent=i<0?'':(i+1)+' / '+ids.length;$('prev').disabled=i<=0;$('next').disabled=i<0||i>=ids.length-1}
+function watch(){if(cur!=null&&ws&&ws.readyState==1)ws.send(JSON.stringify({t:'watch',s:near||document.hidden?-1:cur}))}
+// 같은 와이파이면 서버를 거치지 않고 앱이 바로 받는다
+async function direct(a){if(!inApp||near||document.hidden||no[a]>Date.now())return;const id=++nid,s=cur;no[a]=Date.now()+4e3;let n=0;
+ while(id==nid&&cur===s){let r;try{r=await fetch('/near?a='+a+'&s='+s+'&n='+n)}catch{}if(id!=nid)return;if(!r||!r.ok)break;const b=new Uint8Array(await r.arrayBuffer());if(id!=nid)return;if(!n++){near=1;watch()}show(b)}
+ if(id==nid){near=0;if(!n)no[a]=Date.now()+3e4;watch()}}
+function lost(t){$('stage').classList.remove('live');$('lost').textContent=t}
+function pick(i){if(i<0||i>=ids.length)return;cur=ids[i];near=0;nid++;ts=at=alt=0;q=null;$('cv').width=1;$('cap').textContent=$('time').textContent='';lost('불러오는 중');watch();bar()}
+const step=d=>{pick(ids.indexOf(cur)+d);want=cur};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+onkeydown=e=>{if(cur!=null&&!e.repeat){if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)}};
+let sx=null;$('stage').onpointerdown=e=>{sx=e.clientX};$('stage').onpointerup=e=>{if(sx!=null&&Math.abs(e.clientX-sx)>60)step(e.clientX<sx?1:-1);sx=null};
+function frame(b){if(++got>=1){try{ws.send('{"t":"ack","n":'+got+'}')}catch{}got=0}
+ show(b)}
+function show(b){if(b[0]!==cur)return;q=b;if(!busy)draw()}
+async function draw(){busy=true;
+ while(q){const b=q;q=null;try{
+  const p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(1,13),additionalData:enc.encode(room+':'+b[0])},key,b.subarray(13)));
+  const dv=new DataView(p.buffer),rot=p[2]&3,t=Number(dv.getBigInt64(4)),nl=p[12];let o=13+nl;const ad=p[3]&2?dec.decode(p.subarray(o+1,o+=1+p[o])):'';if(p[0]!=1||t<ts)continue;
+  const im=await createImageBitmap(new Blob([p.subarray(o)],{type:'image/jpeg'}));if(b[0]!==cur){im.close();continue}
+  const c=$('cv'),sw=rot&1,w=sw?im.height:im.width,h=sw?im.width:im.height;if(c.width!=w||c.height!=h){c.width=w;c.height=h}
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.translate(w/2,h/2);g.rotate(rot*Math.PI/2);g.drawImage(im,-im.width/2,-im.height/2);im.close();
+  ts=t;at=Date.now();alt=p[3]&1;$('stage').classList.add('live');$('cap').textContent=dec.decode(p.subarray(13,13+nl));$('time').textContent=new Date(t).toLocaleTimeString('ko-KR',{hour12:false});if(ad)direct(ad);
+ }catch(e){console.warn('frame',e.name)}}busy=false}
+setInterval(()=>{if(at&&Date.now()-at>(alt?2e4:7e3))lost('신호 없음')},1e3);
+setInterval(()=>{if(ws&&ws.readyState==1){if(Date.now()-lastMsg>55e3)ws.close();else ws.send('ping')}},2e4);
+$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+if(!document.documentElement.requestFullscreen||inApp)$('fs').hidden=true;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){nid++;near=0}watch()});
+window.onhashchange=()=>location.reload();init();
+</script></body></html>
